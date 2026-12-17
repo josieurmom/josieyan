@@ -74,28 +74,36 @@ body.en .nav-mobile a{font-size:11.5px;letter-spacing:.04em}
   .nav-mobile{display:none}
 }
 
-/* ---------- hero: color portrait, quiet floating labels ---------- */
+/* ---------- hero: color portrait, translucent soap bubbles ---------- */
 .hero{display:flex;flex-direction:column;min-height:100svh;background:#fff;color:#000}
 .hero-photo{position:relative;flex:1;min-height:540px;overflow:hidden}
 .hero-photo>img.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% center}
 @media(min-width:1024px){.hero-photo>img.hero-img{object-position:center}}
-.hero-label{position:absolute;left:var(--xm);top:var(--ym);z-index:10;opacity:0;animation:label-in .9s ease forwards;animation-delay:var(--delay,0s)}
-@media(min-width:1024px){.hero-label{left:var(--x);top:var(--y)}}
+/* Each bubble is a glassy sphere (like the soap-bubble emoji): nearly
+   transparent centre, iridescent blue/pink/green rim, a specular
+   highlight top-left and a small satellite bubble. Diameter comes from
+   --d/--dm per label, tiered by how important the experience is. */
+.hero-label{position:absolute;left:var(--xm);top:var(--ym);width:var(--dm);height:var(--dm);margin:calc(var(--dm)/-2) 0 0 calc(var(--dm)/-2);border-radius:50%;z-index:10;opacity:0;animation:label-in .9s ease forwards;animation-delay:var(--delay,0s)}
+@media(min-width:768px){.hero-label{left:var(--x);top:var(--y);width:calc(var(--d)*var(--bs,1));height:calc(var(--d)*var(--bs,1));margin:calc(var(--d)*var(--bs,1)/-2) 0 0 calc(var(--d)*var(--bs,1)/-2)}}
+@media(min-width:768px) and (max-width:1023px){.hero-label{--bs:.72}}
 @media(max-width:767px){.hero-label.phone-hide{display:none}}
-.hero-label:focus-visible{outline:2px solid #000;outline-offset:3px}
-.hero-label .pill{display:flex;align-items:center;gap:8px;min-height:32px;border-bottom:1px solid rgba(0,0,0,.35);background:rgba(255,255,255,.35);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);color:#000;white-space:nowrap;font-weight:400;transition:background .3s,color .3s,border-color .3s;animation:float var(--dur,7s) ease-in-out infinite alternate;animation-delay:var(--delay,0s)}
-.hero-label:hover .pill{background:#000;color:#fff;border-bottom-color:#000}
-.hero-label .dot{width:4px;height:4px;border-radius:50%;background:#000;flex-shrink:0}
-.hero-label:hover .dot{background:#fff}
-.hero-label.lg .pill{padding:6px 10px;font-size:11.5px;letter-spacing:.18em}
-.hero-label.md .pill{padding:4px 8px;font-size:10.5px;letter-spacing:.16em}
-@media(min-width:768px){
-  .hero-label.lg .pill{font-size:12.5px}
-  .hero-label.md .pill{font-size:11.5px}
-}
-@keyframes label-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-@keyframes float{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
-@media(prefers-reduced-motion:reduce){.hero-label,.hero-label .pill{animation:none;opacity:1}.photo-inner,.photo-btn img.bw,.poster-img img{transition:none}}
+.hero-label:focus-visible{outline:2px solid rgba(0,0,0,.65);outline-offset:3px}
+.hero-label .bwrap{display:block;width:100%;height:100%;transition:transform .45s cubic-bezier(.34,1.56,.64,1),filter .45s ease}
+.hero-label:hover .bwrap,.hero-label:focus-visible .bwrap{transform:scale(1.07);filter:brightness(1.12) saturate(1.25)}
+.hero-label .pill{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:13%;border-radius:50%;text-align:center;color:#1c1c1c;font-size:var(--fsm);font-weight:400;letter-spacing:.05em;line-height:1.35;background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.75),rgba(255,255,255,.14) 34%,rgba(255,255,255,0) 56%),radial-gradient(circle at 80% 84%,rgba(249,168,212,.22),rgba(249,168,212,0) 55%),radial-gradient(circle at 16% 80%,rgba(125,211,252,.20),rgba(125,211,252,0) 55%),radial-gradient(circle at 50% 50%,rgba(255,255,255,.04) 52%,rgba(186,230,253,.13) 80%,rgba(255,255,255,.30) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset -12px -14px 26px rgba(125,211,252,.20),inset 10px 12px 22px rgba(255,255,255,.38),inset 0 -8px 16px rgba(249,168,212,.18),inset 0 8px 16px rgba(167,243,208,.14),0 12px 26px rgba(30,41,59,.10);backdrop-filter:blur(1.5px) saturate(1.2);-webkit-backdrop-filter:blur(1.5px) saturate(1.2);animation:bubble-float var(--dur,7s) ease-in-out infinite alternate;animation-delay:var(--delay,0s)}
+@media(min-width:768px){.hero-label .pill{font-size:calc(var(--fs)*var(--bs,1))}}
+body.zh .hero-label .pill{letter-spacing:.1em}
+/* iridescent rim */
+.hero-label .pill::before{content:"";position:absolute;inset:0;border-radius:50%;padding:1.5px;background:conic-gradient(from 205deg,rgba(125,211,252,0),rgba(125,211,252,.85) 18%,rgba(249,168,212,.8) 42%,rgba(167,243,208,.75) 64%,rgba(253,224,171,.6) 82%,rgba(125,211,252,0));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none}
+/* specular highlight, top-left */
+.hero-label .pill::after{content:"";position:absolute;left:15%;top:9%;width:36%;height:21%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);transform:rotate(-24deg);pointer-events:none}
+.hero-label .bubble-text{position:relative;z-index:1;text-shadow:0 1px 10px rgba(255,255,255,.9),0 0 3px rgba(255,255,255,.7)}
+/* small satellite bubble clinging to the rim */
+.hero-label .sat{position:absolute;top:-3%;right:-1%;width:23%;height:23%;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.85),rgba(255,255,255,.10) 45%,rgba(186,230,253,.16) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),inset -4px -5px 9px rgba(249,168,212,.25),inset 3px 4px 8px rgba(255,255,255,.4);pointer-events:none}
+.hero-label .sat::after{content:"";position:absolute;left:18%;top:12%;width:38%;height:24%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);transform:rotate(-24deg)}
+@keyframes label-in{from{opacity:0;transform:translateY(16px) scale(.85)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes bubble-float{from{transform:translateY(-4px) rotate(-1deg) scale(1,1);border-radius:50%}to{transform:translateY(5px) rotate(1deg) scale(1.018,.984);border-radius:48.5% 51.5% 51% 49%/51.5% 48.5% 51.5% 48.5%}}
+@media(prefers-reduced-motion:reduce){.hero-label,.hero-label .pill{animation:none;opacity:1}.hero-label .bwrap{transition:none}.photo-inner,.photo-btn img.bw,.poster-img img{transition:none}}
 .hero-nav{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #e5e5e5}
 @media(min-width:768px){.hero-nav{grid-template-columns:repeat(4,1fr)}}
 .hero-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:64px;padding:20px 16px;text-align:center;transition:background .25s}
@@ -629,20 +637,25 @@ var COPY = {
     zoomIn: "Zoom in", zoomOut: "Zoom out", resetZoom: "Reset zoom"
   }
 };
-/* Floating labels over the hero portrait; each jumps to that activity. */
+/* Floating soap bubbles over the hero portrait; each jumps to that
+   activity. Diameter (d desktop / dm phone, px) is tiered by importance
+   and every bubble is a different size: startup prediction biggest,
+   internships + CalPIRG larger, marathon medium, the rest smaller.
+   x/y and xm/ym are bubble centres; phone shows only phone:true ones,
+   kept clear of the sticky bar. */
 var HERO_LABELS = [
-  { act: 1, en: "Storyverse AI", zh: "Storyverse AI", x: "5%", y: "16%", xm: "5%", ym: "14%", size: "lg", phone: true },
-  { act: 2, en: "Jenner & Block", zh: "Jenner & Block", x: "24%", y: "10%", xm: "5%", ym: "14%", size: "md", phone: false },
-  { act: 3, en: "P33", zh: "P33", x: "47%", y: "14%", xm: "74%", ym: "14%", size: "lg", phone: true },
-  { act: 4, en: "Publicis Groupe", zh: "阳狮 Publicis", x: "67%", y: "9%", xm: "46%", ym: "23%", size: "lg", phone: true },
-  { act: 5, en: "COMAP Lab", zh: "西北大学 COMAP", x: "83%", y: "25%", xm: "5%", ym: "14%", size: "md", phone: false },
-  { act: 6, en: "Easy Transfer", zh: "易思汇", x: "81%", y: "43%", xm: "5%", ym: "14%", size: "md", phone: false },
-  { act: 20, en: "China Daily Speech", zh: "中国日报社英语演讲", x: "56%", y: "30%", xm: "5%", ym: "14%", size: "md", phone: false },
-  { act: 7, en: "Startup Prediction", zh: "创业成功预测", x: "69%", y: "66%", xm: "48%", ym: "36%", size: "md", phone: true },
-  { act: 9, en: "Dean's List", zh: "院长名单", x: "60%", y: "86%", xm: "5%", ym: "14%", size: "md", phone: false },
-  { act: 10, en: "Marathon", zh: "马拉松", x: "47%", y: "80%", xm: "6%", ym: "34%", size: "md", phone: true },
-  { act: 17, en: "CalPIRG", zh: "CalPIRG", x: "4%", y: "44%", xm: "64%", ym: "47%", size: "md", phone: true },
-  { act: 21, en: "GLORY Club", zh: "GLORY 英语协会", x: "48%", y: "54%", xm: "60%", ym: "55%", size: "md", phone: true }
+  { act: 7, en: "Startup Prediction", zh: "创业成功预测", x: "76%", y: "71%", xm: "62%", ym: "83%", d: 168, dm: 118, fs: 15, fsm: 13, phone: true },
+  { act: 4, en: "Publicis Groupe", zh: "阳狮 Publicis", x: "66%", y: "22%", xm: "72%", ym: "43%", d: 142, dm: 100, fs: 13.5, fsm: 11.5, phone: true },
+  { act: 1, en: "Storyverse AI", zh: "Storyverse AI", x: "9%", y: "23%", xm: "21%", ym: "27%", d: 136, dm: 96, fs: 13, fsm: 11, phone: true },
+  { act: 6, en: "Easy Transfer", zh: "易思汇", x: "90%", y: "51%", xm: "5%", ym: "14%", d: 128, dm: 90, fs: 12.5, fsm: 11, phone: false },
+  { act: 2, en: "Jenner & Block", zh: "Jenner & Block", x: "30%", y: "21.5%", xm: "5%", ym: "14%", d: 124, dm: 88, fs: 12.5, fsm: 11, phone: false },
+  { act: 17, en: "CalPIRG", zh: "CalPIRG", x: "9%", y: "54%", xm: "76%", ym: "62%", d: 120, dm: 86, fs: 13, fsm: 11.5, phone: true },
+  { act: 5, en: "COMAP Lab", zh: "西北大学 COMAP", x: "88%", y: "27%", xm: "5%", ym: "14%", d: 116, dm: 84, fs: 12, fsm: 10.5, phone: false },
+  { act: 3, en: "P33", zh: "P33", x: "48%", y: "21%", xm: "79%", ym: "25%", d: 111, dm: 80, fs: 15, fsm: 13, phone: true },
+  { act: 10, en: "Marathon", zh: "马拉松", x: "38%", y: "78%", xm: "22%", ym: "68%", d: 103, dm: 76, fs: 13, fsm: 11, phone: true },
+  { act: 20, en: "China Daily Speech", zh: "中国日报社英语演讲", x: "52%", y: "41%", xm: "5%", ym: "14%", d: 97, dm: 72, fs: 11, fsm: 10, phone: false },
+  { act: 21, en: "GLORY Club", zh: "GLORY 英语协会", x: "33%", y: "55%", xm: "24%", ym: "48%", d: 92, dm: 68, fs: 11.5, fsm: 10, phone: true },
+  { act: 9, en: "Dean's List", zh: "院长名单", x: "58%", y: "87%", xm: "5%", ym: "14%", d: 87, dm: 64, fs: 11.5, fsm: 10, phone: false }
 ];
 /* Every photo is inlined as a data URI in PHOTOS (defined just above
    this script), so this single file needs no other files to render. */
@@ -749,10 +762,12 @@ function renderHero() {
   heroImg.alt = t().heroAlt;
   document.getElementById("heroLabels").innerHTML = HERO_LABELS.map(function (l, i) {
     var text = lang === "zh" ? l.zh : l.en;
-    return '<a class="hero-label ' + l.size + (l.phone ? "" : " phone-hide") + '" href="#activity-' + l.act +
+    return '<a class="hero-label' + (l.phone ? "" : " phone-hide") + '" href="#activity-' + l.act +
       '" aria-label="' + esc(t().heroJump(text)) + '" style="--x:' + l.x + ";--y:" + l.y + ";--xm:" + l.xm +
-      ";--ym:" + l.ym + ";--delay:" + (0.1 + i * 0.05) + "s;--dur:" + (6 + (i % 4)) + 's">' +
-      '<span class="pill"><span class="dot" aria-hidden="true"></span>' + esc(text) + "</span></a>";
+      ";--ym:" + l.ym + ";--d:" + l.d + "px;--dm:" + l.dm + "px;--fs:" + l.fs + "px;--fsm:" + l.fsm +
+      "px;--delay:" + (0.1 + i * 0.07) + "s;--dur:" + (5.5 + (i % 5) * 0.9) + 's">' +
+      '<span class="bwrap"><span class="pill"><span class="sat" aria-hidden="true"></span>' +
+      '<span class="bubble-text">' + esc(text) + "</span></span></span></a>";
   }).join("");
 }
 
