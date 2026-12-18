@@ -262,9 +262,15 @@ article.activity{border-bottom:1px solid #f5f5f5;padding:56px 0;scroll-margin-to
 .act-meta{margin-top:14px;font-size:12px;letter-spacing:.18em;color:#a3a3a3}
 .act-desc{margin-top:24px;max-width:65ch;font-size:15px;line-height:1.9;color:#525252;white-space:pre-line}
 .act-count{margin-top:24px;font-size:11px;letter-spacing:.32em;color:#d4d4d4}
-.act-site{margin-top:20px}
-.act-site a{font-size:12.5px;letter-spacing:.22em;color:#262626;text-decoration:underline;text-decoration-color:#d4d4d4;text-underline-offset:4px;transition:color .25s,text-decoration-color .25s}
-.act-site a:hover{color:#000;text-decoration-color:#000}
+/* Experience titles that have an official website are themselves the
+   link (Josie, 2026-12-18): same ink and letter-spacing as a plain
+   title, a hairline underline and a small raised arrow to say it
+   leaves the page, darkening on hover/focus like the other links. */
+.act-title-link{text-decoration:underline;text-decoration-color:#d4d4d4;text-decoration-thickness:1px;text-underline-offset:6px;transition:color .25s,text-decoration-color .25s}
+.act-title-link:hover{color:#000;text-decoration-color:#000}
+.act-title-link:focus-visible{color:#000;text-decoration-color:#000;outline:1px solid #000;outline-offset:4px}
+.act-title-arrow{display:inline-block;margin-left:.3em;font-size:.55em;letter-spacing:0;color:#a3a3a3;text-decoration:none;vertical-align:.6em;transition:color .25s}
+.act-title-link:hover .act-title-arrow,.act-title-link:focus-visible .act-title-arrow{color:#000}
 .doc-btn{margin-top:24px;display:inline-flex;align-items:center;min-height:44px;border:1px solid #d4d4d4;padding:0 20px;font-size:11.5px;letter-spacing:.26em;transition:background .25s,color .25s,border-color .25s}
 .doc-btn:hover{background:#000;border-color:#000;color:#fff}
 .doc-btn:focus-visible{outline:1px solid #000;outline-offset:3px}
@@ -801,7 +807,7 @@ var COPY = {
     viewPhoto: "查看大图", close: "关闭", prevPhoto: "上一张", nextPhoto: "下一张",
     photosCount: function (n) { return "共 " + n + " 张照片"; },
     footerNote: "作品集即将上线。",
-    officialSite: "官网 ↗",
+    officialSite: "官网",
     readReport: "阅读完整报告", opensNewPage: "在新页面打开",
     reportFrameTitle: "创业成功预测项目报告全文",
     viewPoster: "查看研究海报", hidePoster: "收起海报",
@@ -818,7 +824,7 @@ var COPY = {
     viewPhoto: "View larger", close: "Close", prevPhoto: "Previous photo", nextPhoto: "Next photo",
     photosCount: function (n) { return n + " photos"; },
     footerNote: "Portfolio coming soon.",
-    officialSite: "Website ↗",
+    officialSite: "official website",
     readReport: "Read the full report", opensNewPage: "opens in a new page",
     reportFrameTitle: "Startup Success Prediction — full project report",
     viewPoster: "View the research poster", hidePoster: "Hide poster",
@@ -1023,6 +1029,34 @@ var ACTIVITIES = [
   { id: 21, section: "volunteering", year: "高中", titleEn: "English Glory Club", titleZh: "英语 Glory 社团", roleEn: "President", roleZh: "社长", placeEn: "", placeZh: "", descEn: "Planned the middle-school Halloween event and ran multiple competitions within the international department, including the American debate contest and an IELTS speaking taster session. Posters below.", descZh: "策划初中部的万圣节活动，开展多场国际部内的活动比赛，包括美辩赛、雅思口语初体验等。海报如下。", photos: [P("activity-21-1797451062387"), P("activity-21-1797451064423"), P("activity-21-1797451066045")] },
   { id: 12, section: "hobbies", year: "", titleEn: "News", titleZh: "新闻", roleEn: "", roleZh: "", placeEn: "", placeZh: "", descEn: "I read finance news every day, but kept getting stuck on unfamiliar words, phrases and long sentences — so I built myself a reading app with AI, \"Finance Reading\": paste in an article, highlight what you don't understand, and a popover gives a brief Chinese explanation with just enough context. You can ask follow-up questions inside the explanation, and everything is saved to a word-and-sentence library, auto-classified by AI into similar-meaning, opposite-meaning, facts and theme groups, with recall-first review. For me, reading the news is not only a way to gain new knowledge, but also a window onto the world's important issues — one that makes me more inclusive and open-minded.", descZh: "我每天读财经新闻，但总被不熟悉的词、短语和长句子卡住，于是我用 AI 给自己做了一个阅读 app「财经阅读」：把文章贴进去，划选不懂的地方，就会弹出简短的中文解释和必要的背景；解释框里还能继续追问，问答会一起存进词句库。库里的词句会被 AI 按近义、反义、常识和主题自动分类，复习时先回忆再看答案。读新闻对我来说不仅仅是获取新的知识，更是了解世界重要议题，变得包容开放的窗口。", photos: [P("news-reading"), P("news-library")] }
 ];
+/* Official websites embedded in the experience titles themselves
+   (Josie, 2026-12-18), keyed by activity id; every URL below was
+   checked against the organisation's own site that day. Entries
+   with no entry here have no official website to point at -- a
+   class presentation (Web 3.0), her own projects (startup
+   prediction, news reading), and school-internal clubs, contests
+   and scholarships (Glory Club, American debate, business
+   challenge, Nanchang No.5 scholarships, whose international
+   department has no site of its own that could be verified) --
+   so their titles stay plain text rather than link somewhere
+   approximate. The Northwestern research-assistant title points
+   at the COMAP Lab people page, which lists Josie among its
+   research assistants; the marathon title at the Bank of America
+   Chicago 13.1 race site. */
+var SITE_LINKS = {
+  1: "https://storyverseai.art/",
+  2: "https://www.jenner.com/en",
+  3: "https://www.p33chicago.com",
+  4: "https://www.publicisgroupe.com",
+  5: "https://www.comaplab.org/people",
+  6: "https://www.easytransferglobal.com",
+  8: "https://urc.ucdavis.edu/conference",
+  9: "https://advising.soc.northwestern.edu/policies_procedures/honors/",
+  10: "https://www.chicago13point1.com/event-information/participant-information/",
+  17: "https://pirg.org/california/",
+  20: "https://contest.i21st.cn/",
+  22: "https://www.hdpsy.com.cn/About-Us.html"
+};
 var POSTER_TITLE = "Examining the Impact of Face Concern on Self-Disclosure among a Multicultural Sample";
 
 var lang = "zh";
@@ -1501,14 +1535,16 @@ function activityHtml(a, flip) {
   var meta = [role, place].filter(Boolean).join("  ·  ");
   var desc = pick(a.descEn || "", a.descZh || "");
   var hasPhotos = a.photos.length > 0;
+  var site = SITE_LINKS[a.id];
+  var heading = site
+    ? '<a class="act-title-link" href="' + esc(site) + '" target="_blank" rel="noreferrer" aria-label="' +
+      esc(title + " · " + t().officialSite + " · " + t().opensNewPage) + '">' + esc(title) +
+      '<span class="act-title-arrow" aria-hidden="true">↗</span></a>'
+    : esc(title);
   var text = '<div class="act-text' + (hasPhotos ? "" : " wide") + (flip && hasPhotos ? " flip" : "") + '">' +
-    "<h3>" + esc(title) + "</h3>" +
+    "<h3>" + heading + "</h3>" +
     (meta ? '<p class="act-meta">' + esc(meta) + "</p>" : "") +
     (desc ? '<p class="act-desc">' + esc(desc) + "</p>" : "") +
-    (/calpirg/i.test(a.titleEn)
-      ? '<p class="act-site"><a href="https://pirg.org/california/" target="_blank" rel="noreferrer" aria-label="CALPIRG ' +
-        esc(t().officialSite) + '">' + esc(t().officialSite) + "</a></p>"
-      : "") +
     docBox(a, title) +
     (a.photos.length > 1 ? '<p class="act-count">' + esc(t().photosCount(a.photos.length)) + "</p>" : "") +
     "</div>";
