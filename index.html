@@ -267,6 +267,7 @@ article.activity{border-bottom:1px solid #f5f5f5;padding:56px 0;scroll-margin-to
 .act-site a:hover{color:#000;text-decoration-color:#000}
 .doc-btn{margin-top:24px;display:inline-flex;align-items:center;min-height:44px;border:1px solid #d4d4d4;padding:0 20px;font-size:11.5px;letter-spacing:.26em;transition:background .25s,color .25s,border-color .25s}
 .doc-btn:hover{background:#000;border-color:#000;color:#fff}
+.doc-btn:focus-visible{outline:1px solid #000;outline-offset:3px}
 
 /* Activity photos rest in black and white and ease into color on
    hover or keyboard focus; on touch, a tap opens the color lightbox. */
@@ -287,12 +288,13 @@ article.activity{border-bottom:1px solid #f5f5f5;padding:56px 0;scroll-margin-to
 .doc-foot button:hover,.doc-foot a:hover{text-decoration:underline}
 .doc-box iframe{display:block;width:100%;border:0;background:#fff}
 .pdf-frame{height:min(72svh,640px)}
-/* Embedded Startup Success Prediction report: her Quarto report body
-   rendered inline in the page flow (synced from the main site,
-   2026-12-18). It used to sit in a sandboxed iframe measured to
-   unfold; inside some shells that measurement is blocked, leaving
-   the frame clipped. Inline rendering always unfolds the full
-   text, all 8 chapters, and the contents links jump in place. */
+/* Startup Success Prediction report: her Quarto report body.
+   Expanding it inline froze the site on phones, so it now opens
+   as its own page (Josie, 2026-12-18): reportUrl() below builds
+   that standalone page from the report template and reuses these
+   .report-embed rules verbatim, so the report keeps this exact
+   typography in its new home and the site itself never carries
+   the expanded text. */
 .report-embed{padding:48px 24px 56px;background:#fff;color:#1a1a1a;font-weight:300;font-size:16.5px;line-height:1.8}
 .report-embed>*{max-width:720px;margin-left:auto;margin-right:auto}
 .report-embed h1.title{font-size:34px;font-weight:300;letter-spacing:.14em;text-transform:uppercase;line-height:1.3;margin-top:0;margin-bottom:12px}
@@ -800,7 +802,7 @@ var COPY = {
     photosCount: function (n) { return "共 " + n + " 张照片"; },
     footerNote: "作品集即将上线。",
     officialSite: "官网 ↗",
-    readReport: "阅读完整报告", hideReport: "收起报告",
+    readReport: "阅读完整报告", opensNewPage: "在新页面打开",
     reportFrameTitle: "创业成功预测项目报告全文",
     viewPoster: "查看研究海报", hidePoster: "收起海报",
     viewPresentation: "查看汇报", hidePresentation: "收起汇报",
@@ -817,7 +819,7 @@ var COPY = {
     photosCount: function (n) { return n + " photos"; },
     footerNote: "Portfolio coming soon.",
     officialSite: "Website ↗",
-    readReport: "Read the full report", hideReport: "Hide report",
+    readReport: "Read the full report", opensNewPage: "opens in a new page",
     reportFrameTitle: "Startup Success Prediction — full project report",
     viewPoster: "View the research poster", hidePoster: "Hide poster",
     viewPresentation: "View presentation", hidePresentation: "Hide presentation",
@@ -850,14 +852,16 @@ var PDF_DOCS = {
    and every bubble is a different size: startup prediction biggest,
    Chinese/US internships and CALPIRG slightly larger, marathon medium,
    Dean's List / China Daily Speech smaller. x/y and xm/ym are bubble
-   centres; below lg only phone:true ones show (6 of 11), kept clear of
-   the sticky bar. `match` keys into BUBBLE_LOOKS (and is the
+   centres; below lg only phone:true ones show (7 of 12), kept clear of
+   the sticky bar. Web 3.0 joined the bubbles and the P33 bubble
+   is labelled Tech NPO (Josie, 2026-12-18); the P33 entry below
+   keeps its own name. `match` keys into BUBBLE_LOOKS (and is the
    data-bubble name the lighting loop hashes for jitter), exactly as on
    the main site. The English Glory Club bubble stays removed. */
 var HERO_LABELS = [
   { act: 1, match: "Storyverse AI", en: "Storyverse AI", zh: "Storyverse AI", x: "10%", y: "20%", xm: "22%", ym: "27%", d: 142, phone: true },
   { act: 2, match: "Jenner & Block", en: "Jenner & Block", zh: "Jenner & Block", x: "28%", y: "16%", xm: "22%", ym: "15%", d: 126, phone: false },
-  { act: 3, match: "P33", en: "P33", zh: "P33", x: "47%", y: "18%", xm: "82%", ym: "25%", d: 116, phone: true },
+  { act: 3, match: "P33", en: "Tech NPO", zh: "Tech NPO", x: "47%", y: "18%", xm: "82%", ym: "25%", d: 116, phone: true },
   { act: 4, match: "Publicis Groupe", en: "Publicis Groupe", zh: "阳狮 Publicis", x: "70%", y: "17%", xm: "58%", ym: "38%", d: 148, phone: true },
   { act: 5, match: "Northwestern University", en: "COMAP Lab", zh: "西北大学 COMAP", x: "89%", y: "27%", xm: "22%", ym: "15%", d: 124, phone: false },
   { act: 6, match: "Easy Transfer", en: "Easy Transfer", zh: "易思汇", x: "87%", y: "48%", xm: "22%", ym: "15%", d: 132, phone: false },
@@ -865,7 +869,8 @@ var HERO_LABELS = [
   { act: 7, match: "Startup Success Prediction", en: "Startup Prediction", zh: "创业成功预测", x: "76%", y: "74%", xm: "72%", ym: "54%", d: 170, phone: true },
   { act: 9, match: "Dean's List", en: "Dean's List", zh: "院长名单", x: "60%", y: "88%", xm: "22%", ym: "15%", d: 88, phone: false },
   { act: 10, match: "Marathon", en: "Marathon", zh: "马拉松", x: "47%", y: "80%", xm: "18%", ym: "40%", d: 108, phone: true },
-  { act: 17, match: "CALPIRG", en: "CALPIRG", zh: "CALPIRG", x: "9%", y: "52%", xm: "30%", ym: "66%", d: 136, phone: true }
+  { act: 17, match: "CALPIRG", en: "CALPIRG", zh: "CALPIRG", x: "9%", y: "52%", xm: "30%", ym: "66%", d: 136, phone: true },
+  { act: 24, match: "Web 3.0", en: "Web 3.0", zh: "Web 3.0", x: "60%", y: "56%", xm: "44%", ym: "56%", d: 112, phone: true }
 ];
 /* Per-bubble appearance, synced verbatim from the main site so no two
    bubbles share a face: sheen hues (some nearly clear, some faint
@@ -978,6 +983,15 @@ var BUBBLE_LOOKS = {
     brA: "51% 49% 48% 52% / 52% 50% 50% 48%", brB: "49% 51% 52% 48% / 48% 51% 49% 52%",
     wobDur: "9s", dur: "10.5s", dx: "-4px", dy: "-7px", rot: "-0.7deg", fdelay: "-8s",
   },
+  // Violet-periwinkle film melting into mint, medium rim, unhurried drift.
+  "Web 3.0": {
+    sheen: "165, 170, 255", sheen2: "170, 240, 225", sheenX: "24%", sheenY: "20%", sheenO: 0.16,
+    rimA: "120deg", rimO: 0.45, rimSheenO: 0.54,
+    specX: "27%", specY: "23%", specS: 0.15, specAr: 0.58, specRot: "-18deg", specO: 0.94,
+    arcX: "52%", arcO: 0.58, sx: 1.025, sy: 0.98, tilt: "-1.2deg",
+    brA: "51% 49% 53% 47% / 48% 52% 49% 51%", brB: "48% 52% 50% 50% / 52% 48% 51% 49%",
+    wobDur: "8.8s", dur: "10.8s", dx: "-6px", dy: "-6px", rot: "0.9deg", fdelay: "-3.5s",
+  },
 };
 /* Every photo is inlined as a data URI in PHOTOS (defined just above
    this script), so this single file needs no other files to render. */
@@ -1007,7 +1021,7 @@ var ACTIVITIES = [
   { id: 19, section: "awards", year: "", titleEn: "American Debate — Champion Team", titleZh: "美式辩论赛 · 冠军团队", roleEn: "", roleZh: "", placeEn: "Nanchang", placeZh: "南昌", descEn: "Competed as part of Con Team A, debating \"Appearance is not very important\"; our team won the championship.", descZh: "作为 Con Team A 参赛，围绕 “Appearance is not very important” 展开辩论，所在团队获得冠军。", photos: [P("activity-19-1797450875113"), P("activity-19-1797450876649")] },
   { id: 18, section: "awards", year: "2019", titleEn: "Business Challenge — Best Manufacturer", titleZh: "商赛 · 最佳生产商", roleEn: "", roleZh: "", placeEn: "Nanchang", placeZh: "南昌", descEn: "At Nanchang No.5 High School's 2nd Business Challenge, my team Scrich won Best Manufacturer.", descZh: "在南昌五中第二届商赛中，我所在的 Scrich 团队获得最佳生产商。", photos: [P("activity-18-1797450837056"), P("activity-18-1797450838707")] },
   { id: 21, section: "volunteering", year: "高中", titleEn: "English Glory Club", titleZh: "英语 Glory 社团", roleEn: "President", roleZh: "社长", placeEn: "", placeZh: "", descEn: "Planned the middle-school Halloween event and ran multiple competitions within the international department, including the American debate contest and an IELTS speaking taster session. Posters below.", descZh: "策划初中部的万圣节活动，开展多场国际部内的活动比赛，包括美辩赛、雅思口语初体验等。海报如下。", photos: [P("activity-21-1797451062387"), P("activity-21-1797451064423"), P("activity-21-1797451066045")] },
-  { id: 12, section: "hobbies", year: "", titleEn: "News", titleZh: "新闻", roleEn: "", roleZh: "", placeEn: "", placeZh: "", descEn: "I read finance news every day, but kept getting stuck on unfamiliar words, phrases and long sentences — so I built myself a reading app with AI, \"Finance Reading\": paste in an article, highlight what you don't understand, and a popover gives a brief Chinese explanation with just enough context. You can ask follow-up questions inside the explanation, and everything is saved to a word-and-sentence library, auto-classified by AI into similar-meaning, opposite-meaning, facts and theme groups, with recall-first review. I later reused the same interaction for a separate interview-material reading app. For me, reading the news isn't just taking in information — it's turning daily input into knowledge I can reuse.", descZh: "我每天读财经新闻，但总被不熟悉的词、短语和长句子卡住，于是我用 AI 给自己做了一个阅读 app「财经阅读」：把文章贴进去，划选不懂的地方，就会弹出简短的中文解释和必要的背景；解释框里还能继续追问，问答会一起存进词句库。库里的词句会被 AI 按近义、反义、常识和主题自动分类，复习时先回忆再看答案。后来我又用同样的交互做了一个独立的面试材料阅读 app。读新闻对我来说不只是获取信息，而是把每天的输入变成能复用的知识。", photos: [P("news-reading"), P("news-library")] }
+  { id: 12, section: "hobbies", year: "", titleEn: "News", titleZh: "新闻", roleEn: "", roleZh: "", placeEn: "", placeZh: "", descEn: "I read finance news every day, but kept getting stuck on unfamiliar words, phrases and long sentences — so I built myself a reading app with AI, \"Finance Reading\": paste in an article, highlight what you don't understand, and a popover gives a brief Chinese explanation with just enough context. You can ask follow-up questions inside the explanation, and everything is saved to a word-and-sentence library, auto-classified by AI into similar-meaning, opposite-meaning, facts and theme groups, with recall-first review. For me, reading the news is not only a way to gain new knowledge, but also a window onto the world's important issues — one that makes me more inclusive and open-minded.", descZh: "我每天读财经新闻，但总被不熟悉的词、短语和长句子卡住，于是我用 AI 给自己做了一个阅读 app「财经阅读」：把文章贴进去，划选不懂的地方，就会弹出简短的中文解释和必要的背景；解释框里还能继续追问，问答会一起存进词句库。库里的词句会被 AI 按近义、反义、常识和主题自动分类，复习时先回忆再看答案。读新闻对我来说不仅仅是获取新的知识，更是了解世界重要议题，变得包容开放的窗口。", photos: [P("news-reading"), P("news-library")] }
 ];
 var POSTER_TITLE = "Examining the Impact of Face Concern on Self-Disclosure among a Multicultural Sample";
 
@@ -1355,30 +1369,80 @@ function initBubbleLighting() {
   }
 }
 
+/* The startup-prediction report as a standalone page, built once
+   from the report template in the body and handed to the browser
+   as a blob URL. Its styles are the .report-embed rules above,
+   lifted verbatim from this page's stylesheet, over a small base
+   that also carries the page if that lift ever comes back empty. */
+var reportPageUrl = null;
+function reportCss() {
+  var out = [];
+  try {
+    var rules = document.styleSheets[0].cssRules;
+    for (var i = 0; i < rules.length; i++) {
+      var rule = rules[i];
+      if (rule.selectorText && rule.selectorText.indexOf(".report-embed") !== -1) {
+        out.push(rule.cssText);
+      } else if (rule.cssRules) {
+        var inner = [];
+        for (var j = 0; j < rule.cssRules.length; j++) {
+          var r = rule.cssRules[j];
+          if (r.selectorText && r.selectorText.indexOf(".report-embed") !== -1) inner.push(r.cssText);
+        }
+        if (inner.length) out.push("@media " + rule.conditionText + "{" + inner.join("") + "}");
+      }
+    }
+  } catch (err) { /* the base styles in reportUrl() still carry the page */ }
+  return out.join("\n");
+}
+function reportUrl() {
+  if (reportPageUrl) return reportPageUrl;
+  var html = "<!doctype html>\n<html lang=\"en\">\n<head>\n" +
+    "<meta charset=\"utf-8\">\n" +
+    "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n" +
+    "<meta name=\"color-scheme\" content=\"light\">\n" +
+    "<title>Startup Success Prediction — Project Report · Josie Yan</title>\n" +
+    "<style>\n" +
+    "*{box-sizing:border-box}\n" +
+    "html{scroll-behavior:smooth}\n" +
+    "body{margin:0;background:#fff;color:#1a1a1a;font-family:\"Jost\",\"Futura\",\"Century Gothic\",\"PingFang SC\",\"Hiragino Sans GB\",\"Microsoft YaHei\",system-ui,sans-serif;-webkit-font-smoothing:antialiased}\n" +
+    ".report-embed{max-width:768px;margin:0 auto;padding:48px 24px 72px;font-weight:300;font-size:16.5px;line-height:1.8}\n" +
+    "img{max-width:100%;height:auto}\n" +
+    reportCss() + "\n" +
+    ".report-embed{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}\n" +
+    ".report-embed section{scroll-margin-top:24px}\n" +
+    "@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}\n" +
+    "</style>\n</head>\n<body>\n" +
+    "<main class=\"report-embed\" aria-label=\"Startup Success Prediction — full project report\">\n" +
+    document.getElementById("reportTemplate").innerHTML +
+    "\n</main>\n</body>\n</html>";
+  reportPageUrl = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }));
+  return reportPageUrl;
+}
+
 function docBox(a, title) {
   if (!a.doc) return "";
+  if (a.doc === "report") {
+    /* New page, not an inline expansion (Josie, 2026-12-18):
+       opening the full report inside this page froze it on
+       phones, so the report lives on its own page and reading
+       it never disturbs the site. */
+    return '<div><a class="doc-btn" href="' + reportUrl() +
+      '" target="_blank" rel="noopener" aria-label="' +
+      esc(t().readReport + ": " + title + " (" + t().opensNewPage + ")") + '">' +
+      esc(t().readReport) + ' <span aria-hidden="true">↗</span></a></div>';
+  }
   var open = !!openDocs[a.id];
   var pdf = PDF_DOCS[a.doc];
   var label = a.doc === "poster"
     ? (open ? t().hidePoster : t().viewPoster)
-    : pdf
-      ? (open ? t().hidePresentation : t().viewPresentation)
-      : (open ? t().hideReport : t().readReport);
+    : (open ? t().hidePresentation : t().viewPresentation);
   var btn = '<div><button type="button" class="doc-btn" data-doc="' + a.id + '" aria-expanded="' + open +
     '" aria-label="' + esc(label + ": " + title) + '">' + esc(label) +
     ' <span aria-hidden="true">' + (open ? "↑" : "↓") + "</span></button></div>";
   if (!open) return btn;
   var inner;
-  if (a.doc === "report") {
-    /* Inline in the page flow (synced from the main site): the old
-       sandboxed iframe could stay clipped at its initial height
-       inside some shells, hiding most of the report. */
-    inner = '<div class="doc-box"><div class="report-embed" role="region" aria-label="' +
-      esc(t().reportFrameTitle) + '">' +
-      document.getElementById("reportTemplate").innerHTML + "</div>" +
-      '<div class="doc-foot"><button type="button" data-doc="' + a.id + '" aria-label="' +
-      esc(t().hideReport + ": " + title) + '">' + esc(t().hideReport) + ' <span aria-hidden="true">↑</span></button></div></div>';
-  } else if (pdf) {
+  if (pdf) {
     var heading = pick(pdf.headingEn, pdf.headingZh);
     inner = '<div class="doc-box"><div class="poster-head">' +
       '<p class="kicker">' + esc(pdf.eyebrow) + "</p>" +
